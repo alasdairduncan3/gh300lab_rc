@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d16">
+    <title>Orbit — Rubik's Cube Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="scripts.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>ORBIT<span class="brand-divider">/</span>LAB</span>
+        </a>
+        <div class="topbar-meta"><span class="live-dot"></span> INTERACTIVE CUBE STUDY</div>
+        <span class="topbar-note">HOW TO PLAY</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span>01</span> / THE CUBE, IN MOTION</p>
+          <h1 id="page-title">A little chaos.<br><span>One move at a time.</span></h1>
+        </div>
+        <p class="intro-copy">Scramble a classic 3×3, then watch the solution unfold. Drag to turn the cube; click a face center once to turn clockwise or twice for counterclockwise.</p>
+      </section>
+
+      <section class="workspace" aria-label="Interactive Rubik's Cube">
+        <div class="stage">
+          <div class="stage-topline">
+            <span class="stage-label"><span class="live-dot"></span> 3D PLAYGROUND</span>
+            <span id="drag-hint" class="drag-hint"><span aria-hidden="true">✣</span> DRAG TO TURN CUBE</span>
+          </div>
+          <div id="scene-container" class="scene-container" aria-label="3D Rubik's Cube. Drag to rotate the cube."></div>
+          <div class="stage-footer">
+            <span>STANDARD 3 × 3 × 3</span>
+            <span id="stage-state" class="state-label"><span class="state-indicator"></span> SOLVED</span>
+          </div>
+          <div id="loading" class="loading-overlay">BUILDING YOUR CUBE<span>•••</span></div>
+        </div>
+
+        <aside class="control-panel" id="controls">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR NEXT MOVE</p>
+              <h2>Make it happen.</h2>
+            </div>
+            <span class="panel-index">01 — 03</span>
+          </div>
+
+          <div class="view-tools" aria-label="Cube view controls">
+            <button id="reorient-button" class="view-tool-button" type="button" title="Reset the cube's orientation">↺ <span>RESET VIEW</span></button>
+            <button id="labels-button" class="view-tool-button" type="button" aria-pressed="false">LABELS OFF</button>
+            <button id="fullscreen-button" class="view-tool-button" type="button" aria-pressed="false">FULLSCREEN</button>
+          </div>
+
+          <div class="manual-moves">
+            <div class="manual-moves-heading">
+              <span class="eyebrow">MANUAL FACE TURNS</span>
+              <span>CLICK A MOVE</span>
+            </div>
+            <div class="manual-move-grid" role="group" aria-label="Manual face-turn buttons arranged like a cube net">
+              <button class="face-turn-button" type="button" data-move="U" aria-label="Turn upper face clockwise">U</button>
+              <button class="face-turn-button" type="button" data-move="U'" aria-label="Turn upper face counterclockwise">U′</button>
+              <button class="face-turn-button" type="button" data-move="L" aria-label="Turn left face clockwise">L</button>
+              <button class="face-turn-button" type="button" data-move="L'" aria-label="Turn left face counterclockwise">L′</button>
+              <button class="face-turn-button" type="button" data-move="F" aria-label="Turn front face clockwise">F</button>
+              <button class="face-turn-button" type="button" data-move="F'" aria-label="Turn front face counterclockwise">F′</button>
+              <button class="face-turn-button" type="button" data-move="R" aria-label="Turn right face clockwise">R</button>
+              <button class="face-turn-button" type="button" data-move="R'" aria-label="Turn right face counterclockwise">R′</button>
+              <button class="face-turn-button" type="button" data-move="B" aria-label="Turn back face clockwise">B</button>
+              <button class="face-turn-button" type="button" data-move="B'" aria-label="Turn back face counterclockwise">B′</button>
+              <button class="face-turn-button" type="button" data-move="D" aria-label="Turn lower face clockwise">D</button>
+              <button class="face-turn-button" type="button" data-move="D'" aria-label="Turn lower face counterclockwise">D′</button>
+            </div>
+          </div>
+
+          <div class="primary-actions">
+            <button id="scramble-button" class="button button-primary" type="button">
+              <span class="button-icon" aria-hidden="true">⤨</span> Scramble cube
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button id="solve-button" class="button button-secondary" type="button" disabled aria-pressed="false">
+              <span class="button-icon" aria-hidden="true">↶</span> Solve mode
+            </button>
+          </div>
+
+          <div class="playback-row" aria-label="Solution playback controls">
+            <button id="play-button" class="button button-small" type="button" disabled><span aria-hidden="true">▶</span> Play</button>
+            <button id="pause-button" class="button button-small" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
+            <button id="step-button" class="button button-small button-step" type="button" disabled><span aria-hidden="true">↦</span> Step</button>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-heading">
+              <span class="eyebrow">MOVE PROGRESS</span>
+              <span id="move-count" class="move-count">00 <span>/ 00</span></span>
+            </div>
+            <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+            <p id="move-caption" class="move-caption">Ready when you are.</p>
+          </div>
+
+          <div class="notation-block">
+            <div class="notation-heading">
+              <span class="eyebrow">RECOMMENDED SOLUTION</span>
+              <span id="sequence-length">0 MOVES</span>
+            </div>
+            <div id="move-list" class="move-list" aria-live="polite">
+              <span class="empty-sequence">Your move history will appear here.</span>
+            </div>
+          </div>
+
+          <div class="solver-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <p><strong>Learn by watching.</strong> Play retraces your moves slowly, one turn at a time.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>TURN THE PUZZLE. TURN ON YOUR BRAIN.</span>
+        <span>BUILT FOR THE CURIOUS <span class="footer-star">✳</span></span>
+      </footer>
+    </main>
+    <noscript>This interactive cube requires JavaScript enabled in your browser.</noscript>
+  </body>
+</html>

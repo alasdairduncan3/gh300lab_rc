@@ -1,1 +1,3 @@
 # gh300lab_rc
+
+A Rubik's Cube is a three-dimensional combination puzzle consisting of a 3×3×3 grid of smaller colored pieces. It was invented by Hungarian architect Ernő Rubik and became a popular puzzle and educational tool after its release in the 1980s. The faces of the cube can be rotated in steps of 90 degrees, and the goal is to arrange it so that each face contains a single color. Although there are many possible combinations, solved-state patterns can be recreated from scrambled positions. Rubik's Cubes range from standard models to complex variants with more layers or different mechanisms, and they are used for puzzles, competitions, and speed-solving.
